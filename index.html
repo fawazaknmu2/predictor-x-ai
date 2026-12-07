@@ -10,23 +10,22 @@
 body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
 header{background:#111a2b;padding:22px;text-align:center;border-bottom:2px solid #d9a928}
 .logo{font-size:27px;font-weight:bold;color:#f3c64e}
-header p{color:#aaa;font-size:13px}
+header p,.muted{color:#aaa;font-size:13px}
 nav{display:flex;justify-content:center;gap:18px;padding:15px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-size:14px}
-.hero{text-align:center;padding:55px 15px}
-.hero h1{font-size:34px}
-.hero span{color:#f3c64e}
+.hero{text-align:center;padding:45px 15px}
+.hero h1{font-size:32px}
+.hero span,.section-title{color:#f3c64e}
 .hero p{color:#aaa}
 button{background:#e9b936;color:#111;border:0;padding:13px 22px;border-radius:7px;font-weight:bold;cursor:pointer}
 .container{max-width:950px;margin:auto;padding:20px}
-.section-title{color:#f3c64e}
 .card{background:#131e30;padding:20px;margin:15px 0;border-radius:12px;border:1px solid #26354d}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.card h3{margin-top:0}
-.muted{color:#aaa;font-size:13px}
+input,select{width:100%;padding:13px;margin:7px 0 14px;border-radius:7px;border:1px solid #34445e;background:#080d18;color:white}
+label{font-size:13px;color:#ddd}
 .price{font-size:25px;color:#f3c64e;font-weight:bold}
+.result{background:#0b1525;padding:15px;border-radius:9px;margin-top:15px;line-height:1.8}
 footer{text-align:center;padding:30px;color:#888;background:#111a2b;margin-top:40px}
-a{color:#f3c64e}
 </style>
 </head>
 <body>
@@ -47,35 +46,67 @@ a{color:#f3c64e}
 <section class="hero" id="home">
 <h1>Welcome to <span>PREDICTOR X AI</span></h1>
 <p>Your football analysis and prediction platform.</p>
-<p>Make smarter decisions with statistical football analysis.</p>
-<button onclick="location.href='#predictions'">Explore Predictions</button>
+<p>Make smarter decisions with statistical analysis.</p>
+<button onclick="location.href='#analysis'">Analyse a Match</button>
 </section>
 
 <main class="container">
 
 <section id="predictions">
-<h2 class="section-title">🔥 Today's Predictions</h2>
+<h2 class="section-title">Today's Predictions</h2>
 <div class="card">
-<h3>AI Prediction Dashboard</h3>
-<p class="muted">Live fixture and prediction data will appear here when connected.</p>
-<p>Top predictions: Coming Soon</p>
-<p>Confidence: Awaiting match analysis</p>
+<h3>Prediction Dashboard</h3>
+<p>Use the match analyser below to calculate a statistical estimate.</p>
+<p class="muted">Live fixtures are not connected yet.</p>
 </div>
 </section>
 
 <section id="analysis">
-<h2 class="section-title">🤖 AI Match Analysis</h2>
+<h2 class="section-title">AI Match Analysis</h2>
+
 <div class="card">
-<h3>Analyse a Football Match</h3>
-<input id="match" placeholder="e.g. Arsenal vs Chelsea"
-style="width:100%;padding:14px;border-radius:7px;border:0;margin-bottom:12px">
-<button onclick="analyse()">Analyse Match</button>
-<p id="result" class="muted"></p>
+<h3>Enter Match Information</h3>
+
+<label>Home Team</label>
+<input id="home" placeholder="e.g. Arsenal">
+
+<label>Away Team</label>
+<input id="away" placeholder="e.g. Chelsea">
+
+<div class="grid">
+<div>
+<h3>Home Team Statistics</h3>
+<label>Last 5 results (W, D, L)</label>
+<input id="homeForm" placeholder="WWDLW" maxlength="5">
+
+<label>Goals scored in last 5</label>
+<input id="homeGF" type="number" min="0" max="50">
+
+<label>Goals conceded in last 5</label>
+<input id="homeGA" type="number" min="0" max="50">
+</div>
+
+<div>
+<h3>Away Team Statistics</h3>
+<label>Last 5 results (W, D, L)</label>
+<input id="awayForm" placeholder="DWWDL" maxlength="5">
+
+<label>Goals scored in last 5</label>
+<input id="awayGF" type="number" min="0" max="50">
+
+<label>Goals conceded in last 5</label>
+<input id="awayGA" type="number" min="0" max="50">
+</div>
+</div>
+
+<button onclick="analyse()">GENERATE PREDICTION</button>
+
+<div id="result" class="result" style="display:none"></div>
 </div>
 </section>
 
 <section id="plans">
-<h2 class="section-title">💎 Premium Membership</h2>
+<h2 class="section-title">Premium Membership</h2>
 <div class="grid">
 <div class="card">
 <h3>Daily Premium</h3>
@@ -108,8 +139,8 @@ style="width:100%;padding:14px;border-radius:7px;border:0;margin-bottom:12px">
 <h2 class="section-title">Contact & Support</h2>
 <div class="card">
 <p>Official Platform: PREDICTOR X AI</p>
-<p>Email: Add your support email</p>
-<p>Telegram: Add your Telegram username</p>
+<p>Email: larryfauz@gmail.com</p>
+<p>Telegram: @Larryfauz001</p>
 </div>
 </section>
 
@@ -117,18 +148,116 @@ style="width:100%;padding:14px;border-radius:7px;border:0;margin-bottom:12px">
 
 <footer>
 <p>© 2026 PREDICTOR X AI. All rights reserved.</p>
-<p>Football predictions are estimates, not guarantees.</p>
+<p>Predictions are statistical estimates, not guarantees.</p>
 </footer>
 
 <script>
-function analyse(){
-let match=document.getElementById('match').value.trim();
-if(!match){alert('Enter a football match first');return;}
-document.getElementById('result').innerText=
-'Match received: '+match+'. AI analysis will be available after connecting the prediction engine.';
+function formPoints(form){
+ form=form.toUpperCase().replace(/\s/g,'');
+ if(!/^[WDL]{5}$/.test(form)) return null;
+ let points=0;
+ for(let x of form){
+  if(x==="W") points+=3;
+  if(x==="D") points+=1;
+ }
+ return points/5;
 }
+
+function number(id){
+ return Number(document.getElementById(id).value);
+}
+
+function analyse(){
+ const home=document.getElementById("home").value.trim();
+ const away=document.getElementById("away").value.trim();
+
+ if(!home||!away){
+  alert("Enter both team names.");
+  return;
+ }
+
+ const hf=formPoints(document.getElementById("homeForm").value);
+ const af=formPoints(document.getElementById("awayForm").value);
+
+ const hgf=number("homeGF");
+ const hga=number("homeGA");
+ const agf=number("awayGF");
+ const aga=number("awayGA");
+
+ if(hf===null||af===null){
+  alert("Enter exactly five results using W, D or L.");
+  return;
+ }
+
+ const values=[hgf,hga,agf,aga];
+ if(values.some(x=>!Number.isInteger(x)||x<0||x>50)){
+  alert("Enter valid goal statistics.");
+  return;
+ }
+
+ // Basic statistical estimates, not a trained AI model.
+ const homeAttack=hgf/5;
+ const awayAttack=agf/5;
+ const homeDefence=hga/5;
+ const awayDefence=aga/5;
+
+ const homeGoals=(homeAttack+awayDefence)/2+0.15;
+ const awayGoals=(awayAttack+homeDefence)/2;
+
+ const totalGoals=homeGoals+awayGoals;
+
+ const homeStrength=hf+(homeGoals-awayGoals)*0.8+0.25;
+ const awayStrength=af+(awayGoals-homeGoals)*0.8;
+
+ const difference=homeStrength-awayStrength;
+
+ let market;
+ let reason;
+
+ if(totalGoals>=2.5){
+  market="Over 1.5 Goals";
+  reason="The combined attacking and defensive averages suggest potential for at least two goals.";
+ }else if(totalGoals<=2.2){
+  market="Under 3.5 Goals";
+  reason="The estimated combined scoring level is relatively low.";
+ }else if(difference>=0.65){
+  market="Home Team - Double Chance (1X)";
+  reason="The home team's recent form and estimated goal strength are stronger.";
+ }else if(difference<=-0.65){
+  market="Away Team - Double Chance (X2)";
+  reason="The away team's recent form and estimated goal strength are stronger.";
+ }else{
+  market="Under 3.5 Goals";
+  reason="The teams appear relatively balanced, so a broader goals market is suggested.";
+ }
+
+ let confidence=54+Math.min(13,Math.abs(difference)*3+
+ Math.abs(totalGoals-2.5)*2);
+
+ confidence=Math.min(67,Math.round(confidence));
+
+ let risk=confidence>=64?"Medium":"High";
+
+ const result=document.getElementById("result");
+ result.style.display="block";
+
+ result.innerHTML=`
+ <h3>⚽ Match Analysis Result</h3>
+ <p><b>${home} vs ${away}</b></p>
+ <p>Estimated home goals: ${homeGoals.toFixed(2)}</p>
+ <p>Estimated away goals: ${awayGoals.toFixed(2)}</p>
+ <p>Estimated total goals: ${totalGoals.toFixed(2)}</p>
+ <hr>
+ <p><b>Suggested Market:</b> ${market}</p>
+ <p><b>Estimated confidence:</b> ${confidence}%</p>
+ <p><b>Risk Level:</b> ${risk}</p>
+ <p><b>Reason:</b> ${reason}</p>
+ <p class="muted">This is a basic statistical calculation using your supplied data. It is not a trained AI model or a verified probability. Injuries, xG, H2H and live team news have not been checked.</p>
+ `;
+}
+
 function subscribe(plan){
-alert(plan+' selected. Secure payment integration is coming soon.');
+ alert(plan+" selected. Secure payment integration is not connected yet.");
 }
 </script>
 
