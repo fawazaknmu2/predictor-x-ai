@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PREDICTOR X AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:white;font-family:Arial,sans-serif}
+header{background:#111a2b;padding:22px;text-align:center;border-bottom:2px solid #d9a928}
+.logo{font-size:27px;font-weight:bold;color:#f3c64e}
+header p{color:#aaa;font-size:13px}
+nav{display:flex;justify-content:center;gap:18px;padding:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{text-align:center;padding:55px 15px}
+.hero h1{font-size:34px}
+.hero span{color:#f3c64e}
+.hero p{color:#aaa}
+button{background:#e9b936;color:#111;border:0;padding:13px 22px;border-radius:7px;font-weight:bold;cursor:pointer}
+.container{max-width:950px;margin:auto;padding:20px}
+.section-title{color:#f3c64e}
+.card{background:#131e30;padding:20px;margin:15px 0;border-radius:12px;border:1px solid #26354d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card h3{margin-top:0}
+.muted{color:#aaa;font-size:13px}
+.price{font-size:25px;color:#f3c64e;font-weight:bold}
+footer{text-align:center;padding:30px;color:#888;background:#111a2b;margin-top:40px}
+a{color:#f3c64e}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">⚽ PREDICTOR X AI</div>
+<p>SMART ANALYSIS. SMARTER PREDICTIONS.</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#predictions">Predictions</a>
+<a href="#analysis">AI Analysis</a>
+<a href="#plans">Premium</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+<h1>Welcome to <span>PREDICTOR X AI</span></h1>
+<p>Your football analysis and prediction platform.</p>
+<p>Make smarter decisions with statistical football analysis.</p>
+<button onclick="location.href='#predictions'">Explore Predictions</button>
+</section>
+
+<main class="container">
+
+<section id="predictions">
+<h2 class="section-title">🔥 Today's Predictions</h2>
+<div class="card">
+<h3>AI Prediction Dashboard</h3>
+<p class="muted">Live fixture and prediction data will appear here when connected.</p>
+<p>Top predictions: Coming Soon</p>
+<p>Confidence: Awaiting match analysis</p>
+</div>
+</section>
+
+<section id="analysis">
+<h2 class="section-title">🤖 AI Match Analysis</h2>
+<div class="card">
+<h3>Analyse a Football Match</h3>
+<input id="match" placeholder="e.g. Arsenal vs Chelsea"
+style="width:100%;padding:14px;border-radius:7px;border:0;margin-bottom:12px">
+<button onclick="analyse()">Analyse Match</button>
+<p id="result" class="muted"></p>
+</div>
+</section>
+
+<section id="plans">
+<h2 class="section-title">💎 Premium Membership</h2>
+<div class="grid">
+<div class="card">
+<h3>Daily Premium</h3>
+<p class="price">₦1,000</p>
+<p>One-day access</p>
+<button onclick="subscribe('Daily Premium')">Subscribe</button>
+</div>
+<div class="card">
+<h3>Weekly Premium</h3>
+<p class="price">₦3,500</p>
+<p>Seven-day access</p>
+<button onclick="subscribe('Weekly Premium')">Subscribe</button>
+</div>
+<div class="card">
+<h3>Monthly Premium</h3>
+<p class="price">₦10,000</p>
+<p>Thirty-day access</p>
+<button onclick="subscribe('Monthly Premium')">Subscribe</button>
+</div>
+<div class="card">
+<h3>VIP Monthly</h3>
+<p class="price">₦15,000</p>
+<p>VIP membership</p>
+<button onclick="subscribe('VIP Monthly')">Subscribe</button>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="section-title">Contact & Support</h2>
+<div class="card">
+<p>Official Platform: PREDICTOR X AI</p>
+<p>Email: Add your support email</p>
+<p>Telegram: Add your Telegram username</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 PREDICTOR X AI. All rights reserved.</p>
+<p>Football predictions are estimates, not guarantees.</p>
+</footer>
+
+<script>
+function analyse(){
+let match=document.getElementById('match').value.trim();
+if(!match){alert('Enter a football match first');return;}
+document.getElementById('result').innerText=
+'Match received: '+match+'. AI analysis will be available after connecting the prediction engine.';
+}
+function subscribe(plan){
+alert(plan+' selected. Secure payment integration is coming soon.');
+}
+</script>
+
+</body>
+</html>
